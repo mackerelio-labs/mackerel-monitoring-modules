@@ -46,6 +46,8 @@ module "cw_logs_aggregator_lambda" {
 | `timeout_in_seconds` | The maximum execution time of the Lambda function, in seconds. | `60` |
 | `log_retention_in_days` | The retention of the Lambda function's log group, in days. | `0` (never expire) |
 | `tags` | The tags to be assigned to Lambda on AWS.(Specified by `Key = "Value"` map ) | |
+| `ssm_parameter_arns` | The ARNs of SSM parameters that the Lambda function is allowed to read via `ssm:GetParameter`. | `["*"]` |
+| `cloudwatch_log_group_arns` | The ARNs of CloudWatch log groups that the Lambda function is allowed to run Logs Insights queries against (`logs:StartQuery`, `logs:StopQuery`, `logs:GetQueryResults`). | `["*"]` |
 
 ## cloudwatch-logs-aggregator-rule
 The cloudwatch-logs-aggregator-rule module manages an EventBridge rule that periodically dispatches events to a Lambda function created by the cloudwatch-logs-aggregator-lambda module.
