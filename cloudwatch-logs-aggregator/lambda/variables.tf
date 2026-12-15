@@ -39,3 +39,15 @@ variable "lambda_function_log_group_tags" {
   type        = map(any)
   default     = {}
 }
+
+variable "ssm_parameter_arns" {
+  description = "The ARNs of SSM parameters that the Lambda function is allowed to read via ssm:GetParameter."
+  type        = list(string)
+  default     = ["*"]
+}
+
+variable "cloudwatch_log_group_arns" {
+  description = "The ARNs of CloudWatch log groups that the Lambda function is allowed to run Logs Insights queries against (logs:StartQuery, logs:StopQuery, logs:GetQueryResults)."
+  type        = list(string)
+  default     = ["*"]
+}
